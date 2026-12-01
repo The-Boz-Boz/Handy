@@ -1729,6 +1729,7 @@ fn post_process_transcription_text(
         } else {
             raw
         };
+        let corrected = crate::audio_toolkit::replacements::apply_replacements(&corrected);
 
         let without_fillers = remove_filler_words(
             &corrected,
