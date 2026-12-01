@@ -1,0 +1,17 @@
+name: "GigaAM-v4 Windows build"
+
+on: workflow_dispatch
+
+jobs:
+  windows:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build.yml
+    with:
+      platform: "windows-latest"
+      target: "x86_64-pc-windows-msvc"
+      build-args: ""
+      sign-binaries: false
+      asset-prefix: "handy-gigaam-v4"
+      upload-artifacts: true
+    secrets: inherit
